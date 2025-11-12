@@ -1,0 +1,167 @@
+:root {
+    --primary-color: #007BFF;
+    --primary-glow: rgba(0, 123, 255, 0.5);
+    --secondary-color: #28A745;
+    --bg-dark: #121212;
+    --surface-dark: #1E1E1E;
+    --text-light: #E0E0E0;
+    --text-white: #FFFFFF;
+    --border-dark: #333;
+    --font-family: 'Poppins', sans-serif;
+}
+
+*, *::before, *::after {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding-top: 70px;
+}
+
+/* --- Header / Glassmorphism Navbar --- */
+.navbar {
+    background-color: rgba(30, 30, 30, 0.7); /* Semi-transparent dark */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.navbar-brand {
+    color: var(--text-white);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+.navbar-brand strong {
+    color: var(--primary-color);
+}
+
+/* --- Product Card --- */
+.card {
+    background-color: var(--surface-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    overflow: hidden; /* Ensures border-radius is respected by child elements */
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.4), 0 0 15px var(--primary-glow);
+    border-color: var(--primary-color);
+}
+
+.card-img-container {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: var(--bg-dark);
+}
+
+.card-img-top {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.25rem;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: auto;
+    margin-bottom: 1rem;
+}
+
+/* --- Buttons with Glow Effect --- */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+}
+.btn-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn-success {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    font-weight: 600;
+}
+.btn-success:hover {
+    box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+}
+
+
+/* --- Modals & Offcanvas (Dark Theme) --- */
+.modal-content, .offcanvas {
+    background-color: var(--surface-dark);
+    color: var(--text-light);
+    border: 1px solid var(--border-dark);
+    border-radius: 0.75rem;
+}
+
+.modal-header, .offcanvas-header {
+    border-bottom: 1px solid var(--border-dark);
+}
+.modal-header .btn-close, .offcanvas-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+#product-modal-body .modal-price {
+    color: var(--primary-color);
+}
+
+.form-control {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border: 1px solid var(--border-dark);
+}
+.form-control:focus {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem var(--primary-glow);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--surface-dark);
+    border-top: 1px solid var(--border-dark);
+    color: #888;
+}
